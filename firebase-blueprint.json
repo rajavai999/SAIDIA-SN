@@ -1,0 +1,292 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "SAIDIA SN customer profile with role isolation",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "firstName": { "type": "string" },
+        "lastName": { "type": "string" },
+        "email": { "type": "string" },
+        "phone": { "type": "string" },
+        "profileImage": { "type": "string" },
+        "defaultDistrict": { "type": "string" },
+        "defaultThana": { "type": "string" },
+        "defaultAddress": { "type": "string" },
+        "suspended": { "type": "boolean" },
+        "role": { "type": "string", "enum": ["USER"] },
+        "emailVerified": { "type": "boolean" },
+        "authProvider": { "type": "string", "enum": ["GOOGLE", "LINKED"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "firstName", "lastName", "email", "phone", "profileImage", "role", "emailVerified", "authProvider", "createdAt", "updatedAt"]
+    },
+    "UserSecurity": {
+      "title": "UserSecurity",
+      "description": "Private salted PBKDF2 password hash for user credential verification",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "passwordSalt": { "type": "string" },
+        "passwordHash": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "passwordSalt", "passwordHash", "updatedAt"]
+    },
+    "PhoneIndex": {
+      "title": "PhoneIndex",
+      "description": "Hashed phone-to-user lookup",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "maskedPhone": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "maskedPhone", "createdAt"]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "E-commerce product category with image and publish status",
+      "type": "object",
+      "properties": {
+        "nameBn": { "type": "string" },
+        "nameEn": { "type": "string" },
+        "iconName": { "type": "string" },
+        "imageUrl": { "type": "string" },
+        "sortOrder": { "type": "integer" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["nameBn", "nameEn", "iconName", "sortOrder", "active", "createdAt", "updatedAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "SAIDIA SN catalog product with multi-image gallery and inventory tracking",
+      "type": "object",
+      "properties": {
+        "titleBn": { "type": "string" },
+        "titleEn": { "type": "string" },
+        "description": { "type": "string" },
+        "categoryId": { "type": "string" },
+        "images": { "type": "array" },
+        "imageUrl": { "type": "string" },
+        "priceBdt": { "type": "number" },
+        "originalPriceBdt": { "type": "number" },
+        "discountPercent": { "type": "integer" },
+        "rating": { "type": "number" },
+        "reviewCount": { "type": "integer" },
+        "badgeText": { "type": "string" },
+        "featured": { "type": "boolean" },
+        "newArrival": { "type": "boolean" },
+        "initialStock": { "type": "integer" },
+        "totalStockAdded": { "type": "integer" },
+        "soldQuantity": { "type": "integer" },
+        "reservedQuantity": { "type": "integer" },
+        "availableStock": { "type": "integer" },
+        "inStock": { "type": "boolean" },
+        "active": { "type": "boolean" },
+        "createdBy": { "type": "string" },
+        "updatedBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["titleBn", "titleEn", "categoryId", "priceBdt", "originalPriceBdt", "discountPercent", "rating", "reviewCount", "imageUrl", "badgeText", "inStock", "active", "createdAt", "updatedAt"]
+    },
+    "WishlistItem": {
+      "title": "WishlistItem",
+      "description": "User saved wishlist product",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "productId": { "type": "string" },
+        "titleBn": { "type": "string" },
+        "priceBdt": { "type": "number" },
+        "imageUrl": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "productId", "titleBn", "priceBdt", "imageUrl", "createdAt"]
+    },
+    "CartItem": {
+      "title": "CartItem",
+      "description": "User shopping cart line item with selection state",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "productId": { "type": "string" },
+        "titleBn": { "type": "string" },
+        "priceBdt": { "type": "number" },
+        "quantity": { "type": "integer" },
+        "selected": { "type": "boolean" },
+        "imageUrl": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "productId", "titleBn", "priceBdt", "quantity", "imageUrl", "createdAt", "updatedAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Complete customer order with BD address, payment, status timeline, and items",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "customerName": { "type": "string" },
+        "phone": { "type": "string" },
+        "district": { "type": "string" },
+        "thana": { "type": "string" },
+        "fullAddress": { "type": "string" },
+        "items": { "type": "array" },
+        "subtotal": { "type": "number" },
+        "deliveryCharge": { "type": "number" },
+        "totalBdt": { "type": "number" },
+        "itemCount": { "type": "integer" },
+        "paymentMethod": { "type": "string", "enum": ["COD", "BKASH", "NAGAD"] },
+        "paymentTransactionId": { "type": "string" },
+        "paymentStatus": { "type": "string", "enum": ["COD_PENDING", "PENDING_VERIFICATION", "VERIFIED", "FAILED"] },
+        "status": { "type": "string", "enum": ["PENDING", "CONFIRMED", "PROCESSING", "SHIPPED", "DELIVERED", "CANCELLED"] },
+        "statusHistory": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "customerName", "phone", "district", "thana", "fullAddress", "items", "subtotal", "deliveryCharge", "totalBdt", "itemCount", "paymentMethod", "paymentStatus", "status", "createdAt", "updatedAt"]
+    },
+    "AdminSetting": {
+      "title": "AdminSetting",
+      "description": "Isolated Main Admin identity or Store Configuration",
+      "type": "object",
+      "properties": {
+        "adminIdentityKey": { "type": "string" },
+        "adminIdHash": { "type": "string" },
+        "passwordSalt": { "type": "string" },
+        "passwordHash": { "type": "string" },
+        "displayName": { "type": "string" },
+        "profileImage": { "type": "string" },
+        "role": { "type": "string", "enum": ["MAIN_ADMIN"] },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["adminIdentityKey", "adminIdHash", "passwordSalt", "passwordHash", "displayName", "profileImage", "role", "updatedAt"]
+    },
+    "StoreConfig": {
+      "title": "StoreConfig",
+      "description": "Admin-configurable store info, delivery charges, payment numbers, and banners",
+      "type": "object",
+      "properties": {
+        "storeName": { "type": "string" },
+        "storeDescription": { "type": "string" },
+        "storeContact": { "type": "string" },
+        "storeLogo": { "type": "string" },
+        "insideDhakaCharge": { "type": "number" },
+        "outsideDhakaCharge": { "type": "number" },
+        "customDeliveryCharge": { "type": "number" },
+        "bkashNumber": { "type": "string" },
+        "nagadNumber": { "type": "string" },
+        "paymentInstructions": { "type": "string" },
+        "promoTitle": { "type": "string" },
+        "promoSubtitle": { "type": "string" },
+        "promoImageUrl": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["storeName", "insideDhakaCharge", "outsideDhakaCharge", "bkashNumber", "nagadNumber", "updatedAt"]
+    },
+    "NotificationItem": {
+      "title": "NotificationItem",
+      "description": "In-app notifications for Users and Admin",
+      "type": "object",
+      "properties": {
+        "recipientType": { "type": "string", "enum": ["USER", "ADMIN"] },
+        "targetUserId": { "type": "string" },
+        "titleBn": { "type": "string" },
+        "bodyBn": { "type": "string" },
+        "category": { "type": "string", "enum": ["ORDER", "STOCK", "USER", "PAYMENT"] },
+        "referenceId": { "type": "string" },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["recipientType", "targetUserId", "titleBn", "bodyBn", "category", "read", "createdAt"]
+    },
+    "InventoryLog": {
+      "title": "InventoryLog",
+      "description": "Stock movement audit log",
+      "type": "object",
+      "properties": {
+        "productId": { "type": "string" },
+        "productName": { "type": "string" },
+        "changeType": { "type": "string", "enum": ["RESERVE", "RESTORE", "SALE_COMPLETE", "RESTOCK", "ADJUST"] },
+        "quantityDelta": { "type": "integer" },
+        "previousAvailable": { "type": "integer" },
+        "newAvailable": { "type": "integer" },
+        "actorId": { "type": "string" },
+        "note": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["productId", "productName", "changeType", "quantityDelta", "previousAvailable", "newAvailable", "actorId", "createdAt"]
+    },
+    "AdminActivityLog": {
+      "title": "AdminActivityLog",
+      "description": "Audit log of Admin actions",
+      "type": "object",
+      "properties": {
+        "adminId": { "type": "string" },
+        "adminName": { "type": "string" },
+        "action": { "type": "string" },
+        "targetType": { "type": "string" },
+        "targetId": { "type": "string" },
+        "details": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["adminId", "adminName", "action", "targetType", "targetId", "createdAt"]
+    },
+    "SellerAdmin": {
+      "title": "SellerAdmin",
+      "description": "Registered Seller Admin account authenticated via isolated Secondary Firebase Auth",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "adminName": { "type": "string" },
+        "email": { "type": "string" },
+        "emailLower": { "type": "string" },
+        "phone": { "type": "string" },
+        "phoneHash": { "type": "string" },
+        "passwordSalt": { "type": "string" },
+        "passwordHash": { "type": "string" },
+        "role": { "type": "string", "enum": ["MAIN_ADMIN", "SELLER_ADMIN"] },
+        "active": { "type": "boolean" },
+        "profileImage": { "type": "string" },
+        "authProvider": { "type": "string", "enum": ["GOOGLE"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "adminName", "email", "emailLower", "phone", "phoneHash", "passwordSalt", "passwordHash", "role", "active", "profileImage", "authProvider", "createdAt", "updatedAt"]
+    },
+    "AdminLookupIndex": {
+      "title": "AdminLookupIndex",
+      "description": "Hashed email/phone uniqueness index for Seller Admins",
+      "type": "object",
+      "properties": {
+        "adminUid": { "type": "string" },
+        "maskedValue": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["adminUid", "maskedValue", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": { "schema": { "$ref": "#/entities/UserProfile" }, "description": "User profiles" },
+    "/users/{userId}/private/{docId}": { "schema": { "$ref": "#/entities/UserSecurity" }, "description": "User password hashes" },
+    "/users/{userId}/cart/{productId}": { "schema": { "$ref": "#/entities/CartItem" }, "description": "User cart items" },
+    "/phone_index/{phoneHash}": { "schema": { "$ref": "#/entities/PhoneIndex" }, "description": "Hashed phone uniqueness index" },
+    "/categories/{categoryId}": { "schema": { "$ref": "#/entities/Category" }, "description": "Product categories" },
+    "/products/{productId}": { "schema": { "$ref": "#/entities/Product" }, "description": "Products with stock tracking" },
+    "/wishlists/{userId}/items/{productId}": { "schema": { "$ref": "#/entities/WishlistItem" }, "description": "Wishlist items" },
+    "/orders/{orderId}": { "schema": { "$ref": "#/entities/Order" }, "description": "Customer orders" },
+    "/admins/{uid}": { "schema": { "$ref": "#/entities/SellerAdmin" }, "description": "Registered Seller Admin accounts" },
+    "/admin_phone_index/{phoneHash}": { "schema": { "$ref": "#/entities/AdminLookupIndex" }, "description": "Seller Admin phone uniqueness index" },
+    "/admin_email_index/{emailHash}": { "schema": { "$ref": "#/entities/AdminLookupIndex" }, "description": "Seller Admin email uniqueness index" },
+    "/admin_settings/{settingId}": { "schema": { "$ref": "#/entities/AdminSetting" }, "description": "Main Admin settings and store_config" },
+    "/notifications/{notificationId}": { "schema": { "$ref": "#/entities/NotificationItem" }, "description": "In-app notifications" },
+    "/inventory_logs/{logId}": { "schema": { "$ref": "#/entities/InventoryLog" }, "description": "Stock audit logs" },
+    "/admin_activity_logs/{logId}": { "schema": { "$ref": "#/entities/AdminActivityLog" }, "description": "Admin activity audit logs" }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "SAIDIA SN",
+  "description": "SAIDIA SN - Your Shopping, Your Choice. E-commerce shopping platform for Bangladesh with Bengali UI, user & isolated admin authentication, and Firebase backend.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

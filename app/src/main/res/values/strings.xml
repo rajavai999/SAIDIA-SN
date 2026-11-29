@@ -1,0 +1,17 @@
+<resources>
+    <string name="app_name">SAIDIA SN</string>
+    <string name="brand_short">SN</string>
+    <string name="brand_tagline">Your Shopping, Your Choice.</string>
+    <string name="welcome_title">Welcome to Saidia SN</string>
+    <string name="nav_home">হোম</string>
+    <string name="nav_categories">ক্যাটাগরি</string>
+    <string name="nav_wishlist">উইশলিস্ট</string>
+    <string name="nav_cart">কার্ট</string>
+    <string name="nav_profile">প্রোফাইল</string>
+    <string name="tab_login">লগইন</string>
+    <string name="tab_signup">সাইন আপ</string>
+    <string name="ad_pn_label">AD PN</string>
+    <string name="admin_login_title">SAIDIA SN ADMIN LOGIN</string>
+    <string name="admin_login_button">ADMIN LOGIN</string>
+    <string name="admin_login_error">Admin Login ID অথবা Password সঠিক নয়।</string>
+</resources>
